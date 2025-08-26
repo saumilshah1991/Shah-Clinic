@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Prashant Shah - General Physician | Primary Care Since 2000</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #2d3748;
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        .header {
+            background: #ffffff;
+            padding: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a202c;
+        }
+
+        .logo p {
+            font-size: 0.875rem;
+            color: #718096;
+            margin-top: 0.25rem;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav a {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav a:hover {
+            color: #2b6cb0;
+        }
+
+        .nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #2b6cb0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,255,255,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,255,255,0.3);
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 0;
+            background: #f7fafc;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .about-text p {
+            font-size: 1.125rem;
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h3 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: #718096;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border-color: #667eea;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            padding: 0.5rem 0;
+            color: #4a5568;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .service-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #48bb78;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 0;
+            background: #1a202c;
+            color: white;
+        }
+
+        .contact .section-header h3 {
+            color: white;
+        }
+
+        .contact .section-header p {
+            color: #a0aec0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .contact-info {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .contact-info span {
+            font-size: 1.2rem;
+        }
+
+        .hours-grid {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .hour-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #000000;
+            color: #a0aec0;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Emergency Banner */
+        .emergency {
+            background: linear-gradient(45deg, #e53e3e, #fc8181);
+            color: white;
+            text-align: center;
+            padding: 0.75rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        /* Smooth animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="emergency">
+        🚨 Emergency: Call 108 | Clinic Emergency: [Your Emergency Number]
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Dr. Prashant Shah</h1>
+                    <p>General Physician • M.B.B.S (1989) • Since 2000</p>
+                </div>
+                <nav>
+                    <ul class="nav">
+                        <li><a href="#home" class="active">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Your Trusted Family Doctor</h2>
+            <p>Providing compassionate, comprehensive healthcare for over 30 years in our community</p>
+            <a href="#contact" class="cta-button">Book Appointment</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text fade-in">
+                    <h3>Excellence in Primary Care</h3>
+                    <p>With over three decades of medical practice, Dr. Prashant Shah has been a pillar of healthcare in our community since establishing this clinic in 2000. A graduate of Maharaja Sayajirao University Baroda (M.B.B.S 1989), Dr. Shah brings extensive experience and dedication to patient care.</p>
+                    <p>We specialize in comprehensive primary care, building lasting relationships with our patients through personalized treatment plans and preventive healthcare strategies.</p>
+                </div>
+                <div class="stats fade-in">
+                    <div class="stat">
+                        <span class="stat-number">35+</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24</span>
+                        <span class="stat-label">Years Established</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Patients Served</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Specializations</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h3>Our Services</h3>
+                <p>Comprehensive healthcare services designed to keep you and your family healthy</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">🩺</div>
+                    <h4>Primary Care</h4>
+                    <ul class="service-list">
+                        <li>General Health Consultations</li>
+                        <li>Annual Physical Exams</li>
+                        <li>Routine Health Checkups</li>
+                        <li>Medical Consultations</li>
+                        <li>Health Monitoring</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">💉</div>
+                    <h4>Preventive Care</h4>
+                    <ul class="service-list">
+                        <li>Vaccination Services</li>
+                        <li>Health Screenings</li>
+                        <li>Disease Prevention</li>
+                        <li>Immunizations</li>
+                        <li>Flu Shots</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">❤️</div>
+                    <h4>Chronic Care</h4>
+                    <ul class="service-list">
+                        <li>Diabetes Management</li>
+                        <li>Hypertension Treatment</li>
+                        <li>High Cholesterol Care</li>
+                        <li>Asthma Treatment</li>
+                        <li>Thyroid Disorders</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">🏃</div>
+                    <h4>Lifestyle Medicine</h4>
+                    <ul class="service-list">
+                        <li>Weight Management</li>
+                        <li>Smoking Cessation</li>
+                        <li>Nutritional Counseling</li>
+                        <li>Exercise Guidance</li>
+                        <li>Wellness Programs</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">🩹</div>
+                    <h4>Minor Procedures</h4>
+                    <ul class="service-list">
+                        <li>Wound Care</li>
+                        <li>Minor Surgical Procedures</li>
+                        <li>Injection Services</li>
+                        <li>First Aid Treatment</li>
+                        <li>Basic Dermatology</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">🦴</div>
+                    <h4>Specialized Care</h4>
+                    <ul class="service-list">
+                        <li>Arthritis Treatment</li>
+                        <li>Internal Medicine</li>
+                        <li>Family Medicine</li>
+                        <li>Geriatric Care</li>
+                        <li>Pediatric Consultations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h3>Get In Touch</h3>
+                <p>Ready to take the next step in your healthcare journey?</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card fade-in">
+                    <h4>Contact Information</h4>
+                    <div class="contact-info">
+                        <span>📞</span>
+                        <div>
+                            <strong>[Your Phone Number]</strong><br>
+                            <small>Primary Contact</small>
+                        </div>
+                    </div>
+                    <div class="contact-info">
+                        <span>📧</span>
+                        <div>
+                            <strong>[Your Email]</strong><br>
+                            <small>Email Inquiries</small>
+                        </div>
+                    </div>
+                    <div class="contact-info">
+                        <span>📍</span>
+                        <div>
+                            <strong>[Your Address]</strong><br>
+                            <small>[City, State, PIN]</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card fade-in">
+                    <h4>Clinic Hours</h4>
+                    <div class="hours-grid">
+                        <div class="hour-row">
+                            <span>Monday - Friday</span>
+                            <span>9:00 AM - 9:00 PM</span>
+                        </div>
+                        <div class="hour-row">
+                            <span>Saturday</span>
+                            <span>9:00 AM - 9:00 PM</span>
+                        </div>
+                        <div class="hour-row">
+                            <span>Sunday</span>
+                            <span>10:00 AM - 1:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card fade-in">
+                    <h4>What to Expect</h4>
+                    <div class="contact-info">
+                        <span>✓</span>
+                        <div>Same-day appointments available</div>
+                    </div>
+                    <div class="contact-info">
+                        <span>✓</span>
+                        <div>Insurance accepted</div>
+                    </div>
+                    <div class="contact-info">
+                        <span>✓</span>
+                        <div>Digital prescriptions</div>
+                    </div>
+                    <div class="contact-info">
+                        <span>✓</span>
+                        <div>Comprehensive care</div>
+                    </div>
+                    <div class="contact-info">
+                        <span>✓</span>
+                        <div>New patients welcome</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Dr. Prashant Shah Medical Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active navigation
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Fade in animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
